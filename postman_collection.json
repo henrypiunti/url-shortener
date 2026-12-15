@@ -1,0 +1,143 @@
+{
+  "info": {
+    "name": "URL Shortener",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Criar URL",
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/v1/urls",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1",
+            "urls"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"originalUrl\": \"https://www.google.com/search?q=spring+boot\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Criar URL - vazia (400)",
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/v1/urls",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1",
+            "urls"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"originalUrl\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Criar URL - inválida (400)",
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/v1/urls",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "v1",
+            "urls"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"originalUrl\": \"nao-e-uma-url\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar por prefixo",
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/{{prefixo}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "{{prefixo}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "prefixo",
+      "value": "abc123"
+    }
+  ]
+}
