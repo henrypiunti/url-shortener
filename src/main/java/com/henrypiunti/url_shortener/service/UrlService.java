@@ -1,6 +1,6 @@
 package com.henrypiunti.url_shortener.service;
 
-import com.henrypiunti.url_shortener.entity.Url;
+import com.henrypiunti.url_shortener.entity.UrlEntity;
 import com.henrypiunti.url_shortener.repository.UrlRepository;
 import com.henrypiunti.url_shortener.util.Base62;
 import org.springframework.beans.factory.annotation.Value;
@@ -17,14 +17,12 @@ public class UrlService {
         this.baseUrl = baseUrl;
     }
 
-    public ShortenedUrl create(String originalUrl) {
-        Url url = urlRepository.findByOriginalUrl(originalUrl)
-                .orElseGet(() -> urlRepository.save(Url.builder().originalUrl(originalUrl).build()));
+    public String create(String originalUrl) {
+        UrlEntity urlEntity = urlRepository.findByOriginalUrl(originalUrl)
+                .orElseGet(() -> urlRepository.save(UrlEntity.builder().originalUrl(originalUrl).build()));
 
-        String code = Base62.encode(url.getId());
+        String code = Base62.encode(urlEntity.getId());
 
-        String shortUrl = baseUrl + "/" + code;
-
-        return new ShortenedUrl(url.getOriginalUrl(), shortUrl);
+        return baseUrl + "/" + code;
     }
 }

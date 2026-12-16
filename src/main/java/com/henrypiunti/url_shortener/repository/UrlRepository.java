@@ -1,11 +1,11 @@
 package com.henrypiunti.url_shortener.repository;
 
-import com.henrypiunti.url_shortener.entity.Url;
+import com.henrypiunti.url_shortener.entity.UrlEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
 
-public interface UrlRepository extends JpaRepository<Url, Long> {
+public interface UrlRepository extends JpaRepository<UrlEntity, Long> {
 
-    Optional<Url> findByOriginalUrl(String originalUrl);
+    Optional<UrlEntity> findByOriginalUrl(String originalUrl);
 }

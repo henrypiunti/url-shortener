@@ -2,7 +2,6 @@ package com.henrypiunti.url_shortener.controller;
 
 import com.henrypiunti.url_shortener.dto.CreateUrlDto;
 import com.henrypiunti.url_shortener.dto.UrlResponseDto;
-import com.henrypiunti.url_shortener.service.ShortenedUrl;
 import com.henrypiunti.url_shortener.service.UrlService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -22,9 +21,9 @@ public class UrlController {
 
     @PostMapping("/v1/urls")
     public ResponseEntity<UrlResponseDto> create(@Valid @RequestBody CreateUrlDto dto) {
-        ShortenedUrl shortenedUrl = urlService.create(dto.originalUrl());
+        String shortUrl = urlService.create(dto.originalUrl());
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(UrlResponseDto.from(shortenedUrl));
+        return ResponseEntity.status(HttpStatus.CREATED).body(new UrlResponseDto(shortUrl));
     }
 
     @GetMapping("/{prefixo}")
