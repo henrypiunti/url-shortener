@@ -12,5 +12,8 @@ spring:
   cache:
     type: redis
 
+springdoc:
+  default-produces-media-type: application/json
+
 app:
   base-url: http://localhost:8080

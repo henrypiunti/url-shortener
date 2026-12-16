@@ -1,5 +1,6 @@
 package com.henrypiunti.url_shortener.controller;
 
+import com.henrypiunti.url_shortener.doc.UrlControllerDoc;
 import com.henrypiunti.url_shortener.dto.CreateUrlDto;
 import com.henrypiunti.url_shortener.dto.UrlResponseDto;
 import com.henrypiunti.url_shortener.exception.NotFoundException;
@@ -18,7 +19,7 @@ import java.net.URI;
 
 @RestController
 @RequiredArgsConstructor
-public class UrlController {
+public class UrlController implements UrlControllerDoc {
 
     private final UrlService urlService;
 
