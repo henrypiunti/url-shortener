@@ -5,6 +5,7 @@ import com.henrypiunti.url_shortener.exception.NotFoundException;
 import com.henrypiunti.url_shortener.repository.UrlRepository;
 import com.henrypiunti.url_shortener.util.Base62;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -27,6 +28,7 @@ public class UrlService {
         return baseUrl + "/" + code;
     }
 
+    @Cacheable(cacheNames = "urls", key = "#code")
     public String getOriginalUrl(String code) throws NotFoundException {
         return Base62.decode(code)
                 .flatMap(urlRepository::findById)
