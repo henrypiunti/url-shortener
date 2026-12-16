@@ -5,9 +5,9 @@ import jakarta.validation.constraints.Size;
 import org.hibernate.validator.constraints.URL;
 
 public record CreateUrlDto(
-        @NotBlank(message = "A URL é obrigatória")
-        @Size(max = 2048, message = "A URL deve ter no máximo 2048 caracteres")
-        @URL(message = "A URL é inválida")
+        @NotBlank(message = "URL is required")
+        @Size(max = 2048, message = "URL must be at most 2048 characters long")
+        @URL(message = "URL is invalid")
         String originalUrl
 ) {
 }
