@@ -1,6 +1,7 @@
 package com.henrypiunti.url_shortener.service;
 
 import com.henrypiunti.url_shortener.entity.UrlEntity;
+import com.henrypiunti.url_shortener.exception.NotFoundException;
 import com.henrypiunti.url_shortener.repository.UrlRepository;
 import com.henrypiunti.url_shortener.util.Base62;
 import org.springframework.beans.factory.annotation.Value;
@@ -24,5 +25,12 @@ public class UrlService {
         String code = Base62.encode(urlEntity.getId());
 
         return baseUrl + "/" + code;
+    }
+
+    public String getOriginalUrl(String code) throws NotFoundException {
+        return Base62.decode(code)
+                .flatMap(urlRepository::findById)
+                .map(UrlEntity::getOriginalUrl)
+                .orElseThrow(() -> new NotFoundException("URL not found"));
     }
 }
