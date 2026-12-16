@@ -54,4 +54,6 @@ curl -X POST http://localhost:8080/v1/urls \
   -d '{"originalUrl": "https://www.google.com"}'
 ```
 
+The API documentation (Swagger UI) is available at `http://localhost:8080/swagger-ui.html`.
+
 There is also a Postman collection in [`postman_collection.json`](postman_collection.json).
