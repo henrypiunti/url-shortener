@@ -1,5 +1,7 @@
 package com.henrypiunti.url_shortener.util;
 
+import java.util.Optional;
+
 public final class Base62 {
 
     private static final String ALPHABET =
@@ -21,15 +23,15 @@ public final class Base62 {
         return result.reverse().toString();
     }
 
-    public static long decode(String code) {
+    public static Optional<Long> decode(String code) {
         long result = 0;
         for (char c : code.toCharArray()) {
             int index = ALPHABET.indexOf(c);
-            if (index == -1) {
-                throw new IllegalArgumentException("Código inválido: " + code);
+            if (index == -1 || result > (Long.MAX_VALUE - index) / 62) {
+                return Optional.empty();
             }
             result = result * 62 + index;
         }
-        return result;
+        return Optional.of(result);
     }
 }
